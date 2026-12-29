@@ -20,8 +20,15 @@
       {%- endfor %}
     </div>
   </div>
-  <div>
+  <div class="footer-address">
     <p class="footer-label">Адрес</p>
     <address>187110, Ленинградская область, г.&nbsp;Кириши, проспект Победы,&nbsp;30</address>
   </div>
+  {%- if showFooterQr and contacts.qrUrl %}
+  <div class="footer-qr">
+    <a class="footer-qr-link" href="{{ contacts.qrUrl }}" target="_blank" rel="noopener" aria-label="Открыть ссылку по QR-коду">
+      <img class="footer-qr-image" src="/assets/footer-qr.svg" width="136" height="136" alt="Открыть ссылку по QR-коду" decoding="async">
+    </a>
+  </div>
+  {%- endif %}
 </div>

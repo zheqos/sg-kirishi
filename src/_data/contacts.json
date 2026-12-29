@@ -3,6 +3,7 @@
   "whatsapp": null,
   "telegram": null,
   "max": null,
+  "qrUrl": "https://stroygaz-kirishi-147.clients.site/",
   "departments": [
     { "name": "Общие вопросы", "email": "stroigaz@bk.ru", "example": false },
     { "name": "Отдел продаж", "email": "zakaz@sg-kirishi.ru", "example": true, "hidden": true },

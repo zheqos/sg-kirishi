@@ -111,7 +111,9 @@
   </main>
   <footer class="site-footer" aria-label="Контакты компании">
     <div class="ids__wrapper XL footer-layout">
+      {%- set showFooterQr = true %}
       {% include "contact-list.njk" %}
+      {%- set showFooterQr = false %}
       <div class="footer-bottom">
         <span>© ООО «Стройгаз» · 2006–2026</span>
       </div>
