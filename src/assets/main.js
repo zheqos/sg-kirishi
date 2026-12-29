@@ -111,12 +111,24 @@ document.querySelectorAll('[data-project-audiences]').forEach((browser) => {
       view.hidden = view.dataset.audienceView !== dataset.audience;
     });
     document.title = dataset.title;
-    document.querySelector('link[rel="canonical"]').href = dataset.canonical;
-    document.querySelector('meta[property="og:url"]').content = dataset.canonical;
-    ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']
-      .forEach((selector) => { document.querySelector(selector).content = dataset.description; });
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonicalLink) canonicalLink.href = dataset.canonical;
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = dataset.canonical;
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (descriptionMeta) descriptionMeta.content = dataset.description;
+    const socialTitle = dataset.ogTitle || dataset.title;
+    const socialDescription = dataset.ogDescription || dataset.description;
+    ['meta[property="og:description"]', 'meta[name="twitter:description"]']
+      .forEach((selector) => {
+        const el = document.querySelector(selector);
+        if (el) el.content = socialDescription;
+      });
     ['meta[property="og:title"]', 'meta[name="twitter:title"]']
-      .forEach((selector) => { document.querySelector(selector).content = dataset.title; });
+      .forEach((selector) => {
+        const el = document.querySelector(selector);
+        if (el) el.content = socialTitle;
+      });
   }
 
   control.addEventListener('click', (event) => {

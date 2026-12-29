@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,31 +7,36 @@
   {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {% set pageTitle %}{% if page.url == '/' %}{{ title }}{% else %}{{ title | replace(' — Стройгаз', '') }} · Стройгаз{% endif %}{% endset %}
   {% set pageDescription = description or site.description %}
+  {% set socialTitle = ogTitle or (title | replace(' — Стройгаз', '') | replace('Стройгаз — ', '')) %}
+  {% set socialDescription = ogDescription or pageDescription %}
   {% set pageUrl = page.url | htmlBaseUrl(site.url) %}
   {% set pageImage = (ogImage or site.image) | htmlBaseUrl(site.url) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
-  <link rel="canonical" href="{{ pageUrl }}">
+  {% if not noindex %}<link rel="canonical" href="{{ pageUrl }}">{% endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:locale" content="{{ site.locale }}">
-  <meta property="og:title" content="{{ pageTitle }}">
-  <meta property="og:description" content="{{ pageDescription }}">
-  <meta property="og:url" content="{{ pageUrl }}">
+  <meta property="og:title" content="{{ socialTitle }}">
+  <meta property="og:description" content="{{ socialDescription }}">
+  {% if page.url != '/404.html' %}<meta property="og:url" content="{{ pageUrl }}">{% endif %}
   <meta property="og:image" content="{{ pageImage }}">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Стройгаз — проектируем и производим промышленное оборудование">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ pageTitle }}">
-  <meta name="twitter:description" content="{{ pageDescription }}">
+  <meta name="twitter:title" content="{{ socialTitle }}">
+  <meta name="twitter:description" content="{{ socialDescription }}">
   <meta name="twitter:image" content="{{ pageImage }}">
   <link rel="icon" href="/assets/favicon.svg?v=9" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  {% if not noindex %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "{{ '/' | htmlBaseUrl(site.url) }}#organization",
     "name": "{{ site.name }}",
     "legalName": "{{ site.legalName }}",
     "url": "{{ '/' | htmlBaseUrl(site.url) }}",
@@ -41,6 +46,16 @@
     "foundingDate": "{{ site.foundingDate }}",
     "telephone": "{{ site.phoneRaw }}",
     "email": "{{ site.email }}",
+    "contactPoint": [
+      {%- for phone in site.phones %}
+      {
+        "@type": "ContactPoint",
+        "telephone": "{{ phone }}"{% if loop.first %},
+        "email": "{{ site.email }}"{% endif %},
+        "availableLanguage": "Russian"
+      }{% if not loop.last %},{% endif %}
+      {%- endfor %}
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "{{ site.address.street }}",
@@ -51,6 +66,7 @@
     }
   }
   </script>
+  {% endif %}
   <link rel="preload" href="/assets/fonts/golos-text/GolosText-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/fonts/onest/OnestLogo-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/ids.css">
