@@ -15,5 +15,6 @@
     "postalCode": "187110",
     "country": "RU"
   },
-  "foundingDate": "2006"
+  "foundingDate": "2006",
+  "enableThemePicker": false
 }

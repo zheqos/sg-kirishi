@@ -1603,8 +1603,8 @@ header a:focus-visible {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, min(28rem, 42%)) minmax(0, min(18rem, 27%));
-  gap: var(--ids__gap-l);
+  grid-template-columns: minmax(0, 1fr) fit-content(min(28rem, 42%)) minmax(0, min(18rem, 27%));
+  gap: var(--ids__gap-l) clamp(var(--ids__gap-l), 4vw, 3.25rem);
 }
 
 .footer-grid > :not(.footer-main) {
@@ -1634,9 +1634,15 @@ header a:focus-visible {
 
 .footer-departments {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.6rem var(--ids__gap-m);
   overflow-wrap: anywhere;
+}
+
+@media (width >= 768px) {
+  .site-footer .footer-departments:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .footer-departments p:last-child {

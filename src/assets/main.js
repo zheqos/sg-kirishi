@@ -574,4 +574,12 @@ if (bgPicker) {
       applyContrast(document.documentElement.dataset.contrast !== 'high', true);
     });
   }
+} else {
+  delete document.documentElement.dataset.bgTone;
+  delete document.documentElement.dataset.contrast;
+  try {
+    localStorage.removeItem('stroygaz-bg-tone');
+    localStorage.removeItem('stroygaz-contrast');
+    localStorage.removeItem('stroygaz-art-tone');
+  } catch (e) {}
 }
