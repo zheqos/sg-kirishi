@@ -14,9 +14,9 @@ Usage:
       src/assets/logo-mark.svg. Then rebuild everything as above.
 
 Every run also renders the raster images from scripts/brand-templates/*.html
-with headless Chromium (CHROME env var, chromium on PATH or the Playwright
-cache): src/assets/apple-touch-icon.png and the mark area of
-src/assets/og-image.png. Pass --no-raster to skip that step.
+with headless Chromium (CHROME env var, chromium/brave on PATH or the
+Playwright cache): src/assets/apple-touch-icon.png and src/assets/og-image.png.
+Pass --no-raster to skip that step.
 """
 from pathlib import Path
 from io import BytesIO
@@ -179,7 +179,7 @@ with zipfile.ZipFile(out / 'stroigaz-logos.zip', 'w', zipfile.ZIP_DEFLATED) as a
 def find_chrome():
     if os.environ.get('CHROME'):
         return os.environ['CHROME']
-    for name in ('chromium', 'chromium-browser', 'google-chrome', 'chrome-headless-shell'):
+    for name in ('chromium', 'chromium-browser', 'google-chrome', 'chrome-headless-shell', 'brave'):
         if shutil.which(name):
             return shutil.which(name)
     cache = Path.home() / '.cache/ms-playwright'
@@ -211,15 +211,11 @@ if not args.no_raster:
     # Apple touch icon: white mark, outline 128 px high, centred on 180 x 180.
     render('apple-touch-icon.html', (180, 180), root / 'src/assets/apple-touch-icon.png',
            mark=white_mark, height=f'{128 * (mark_vb[3] / (mark_y1 - mark_y0)):.3f}')
-    # Open Graph: repaint only the logo area of the existing 1200 x 630 card.
-    # The mark keeps its place: its viewBox at (80, 80), 88 px high.
-    og = root / 'src/assets/og-image.png'
-    og_unit = 88 / mark_vb[3]
-    og_scale = (mark_y1 - mark_y0) * og_unit / mark_height
-    with tempfile.TemporaryDirectory() as tmp:
-        base = Path(tmp) / 'og-base.png'
-        shutil.copy(og, base)
-        render('og-image.html', (1200, 630), og, logo=(out / 'logo-white.svg').read_text(), base=base.as_uri(),
-               left=f'{80 + (mark_x0 - mark_vb[0]) * og_unit - mark_left * og_scale:.3f}',
-               top=f'{80 + (mark_y0 - mark_vb[1]) * og_unit - mark_top * og_scale:.3f}',
-               height=f'{88 * og_scale:.3f}')
+    # Open Graph: hero-style 1200 x 630 card from real site assets.
+    og_v2 = root / 'src/assets/og-image-v2.png'
+    render('og-image.html', (1200, 630), og_v2,
+           font=(root / 'src/assets/fonts/golos-text/GolosText-Variable.ttf').as_uri(),
+           schematic=(root / 'src/assets/hero-equipment-schematic.svg').as_uri(),
+           logo=(out / 'logo-white.svg').read_text())
+    # Keep the legacy /assets/og-image.png path updated alongside the versioned URL.
+    shutil.copy2(og_v2, root / 'src/assets/og-image.png')

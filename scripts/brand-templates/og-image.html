@@ -1,13 +1,82 @@
 <!doctype html>
-<!-- Rendered by scripts/build-brand.py: {{base}} is the current og-image.png,
-     {{logo}} is src/assets/brand/logo-white.svg. Only the logo area changes. -->
+<!-- Rendered by scripts/build-brand.py from real site assets:
+     {{font}} = src/assets/fonts/golos-text/GolosText-Variable.ttf
+     {{schematic}} = src/assets/hero-equipment-schematic.svg
+     {{logo}} = src/assets/brand/logo-white.svg -->
 <meta charset="utf-8">
 <style>
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { position: relative; background: url("{{base}}") 0 0 / 1200px 630px no-repeat; }
-  /* Clears the previous logo; the headline starts below y = 200. */
-  .patch { position: absolute; left: 70px; top: 70px; width: 600px; height: 120px; background: #078844; }
-  svg { position: absolute; left: {{left}}px; top: {{top}}px; width: auto; height: {{height}}px; }
+  @font-face {
+    font-family: "Golos Text";
+    font-style: normal;
+    font-weight: 400 900;
+    src: url("{{font}}") format("truetype");
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #078844;
+    color: #ffffff;
+    font-family: "Golos Text", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    position: relative;
+    isolation: isolate;
+    width: 1200px;
+    height: 630px;
+    padding: 28px 32px 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 86px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .brand {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-left: -2px;
+  }
+
+  .brand svg {
+    display: block;
+    height: 48px;
+    width: auto;
+  }
+
+  .equipment {
+    position: absolute;
+    right: -37%;
+    bottom: -33%;
+    width: 90%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+  }
 </style>
-<div class="patch"></div>
-{{logo}}
+<div class="card">
+  <h1>Проектируем<br>и&nbsp;производим<br>промышленное<br>оборудование</h1>
+  <div class="brand">{{logo}}</div>
+  <img class="equipment" src="{{schematic}}" alt="">
+</div>
